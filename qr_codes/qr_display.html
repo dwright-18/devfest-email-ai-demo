@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email AI Dashboard - QR Codes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .qr-container {
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        .qr-image {
+            width: 100%;
+            height: auto;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">Email AI Dashboard</h1>
+            <p class="text-xl text-gray-600">Scan QR Code to Access Real-Time Dashboard</p>
+            <p class="text-sm text-gray-500 mt-2">Generated: 2025-10-28 17:57:39</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+            <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Local Access</h3>
+                <div class="qr-container mb-4">
+                    <img src="dashboard_local_20251028_175739.png" alt="QR Code for local access" class="qr-image">
+                </div>
+                <p class="text-sm text-gray-600 mb-2">Access from same network (WiFi/LAN)</p>
+                <p class="text-xs text-gray-500 font-mono">http://192.168.1.69:5000</p>
+                <div class="mt-4">
+                    <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">IP: 192.168.1.69</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Public Access</h3>
+                <div class="qr-container mb-4">
+                    <img src="dashboard_public_20251028_175739.png" alt="QR Code for public access" class="qr-image">
+                </div>
+                <p class="text-sm text-gray-600 mb-2">Access from internet (requires port forwarding)</p>
+                <p class="text-xs text-gray-500 font-mono">http://45.25.45.149:5000</p>
+                <div class="mt-4">
+                    <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">IP: 45.25.45.149</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Localhost Access</h3>
+                <div class="qr-container mb-4">
+                    <img src="dashboard_localhost_20251028_175739.png" alt="QR Code for localhost access" class="qr-image">
+                </div>
+                <p class="text-sm text-gray-600 mb-2">Access from same machine</p>
+                <p class="text-xs text-gray-500 font-mono">http://localhost:5000</p>
+                <div class="mt-4">
+                    <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">IP: localhost</span>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="mt-12 bg-white rounded-lg shadow-lg p-6 max-w-4xl mx-auto">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Instructions</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">For Audience:</h3>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-600">
+                        <li>Open your phone's camera app</li>
+                        <li>Point camera at the QR code</li>
+                        <li>Tap the notification to open dashboard</li>
+                        <li>View real-time email analytics</li>
+                    </ol>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">For Presenter:</h3>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-600">
+                        <li>Start dashboard: <code class="bg-gray-100 px-2 py-1 rounded">python start_dashboard.py</code></li>
+                        <li>Display this page on screen</li>
+                        <li>Share appropriate QR code</li>
+                        <li>Monitor audience engagement</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-8 text-center">
+            <p class="text-sm text-gray-500">
+                Email AI Dashboard QR Code Generator | Generated on {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
+            </p>
+        </div>
+    </div>
+</body>
+</html>

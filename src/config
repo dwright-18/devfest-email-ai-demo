@@ -1,0 +1,290 @@
+"""
+Configuration settings for Universal Email AI Platform
+"""
+import os
+from typing import Dict, Any
+
+# ============================================================================
+# ENVIRONMENT CONFIGURATION
+# ============================================================================
+
+# Google Cloud Project Settings
+PROJECT_ID = os.getenv('GOOGLE_CLOUD_PROJECT', 'your-project-id')
+VERTEX_AI_LOCATION = os.getenv('VERTEX_AI_LOCATION', 'us-central1')
+VERTEX_AI_MODEL = os.getenv('VERTEX_AI_MODEL', 'text-bison@002')
+
+# BigQuery Settings
+BIGQUERY_DATASET = os.getenv('BIGQUERY_DATASET', 'email_analytics')
+BIGQUERY_TABLE = os.getenv('BIGQUERY_TABLE', 'email_processing')
+
+# Gmail API Settings
+GMAIL_SCOPES = [
+    'https://www.googleapis.com/auth/gmail.readonly',
+    'https://www.googleapis.com/auth/gmail.modify',
+    'https://www.googleapis.com/auth/gmail.labels'
+]
+
+# ============================================================================
+# EMAIL CLASSIFICATION CATEGORIES
+# ============================================================================
+
+EMAIL_CATEGORIES: Dict[str, Dict[str, Any]] = {
+    'CUSTOMER_INQUIRY': {
+        'keywords': [
+            'question', 'inquiry', 'information', 'interested', 
+            'wondering', 'help', 'advice', 'clarification', 'details'
+        ],
+        'tracking_prefix': 'INQ',
+        'priority': 'MEDIUM',
+        'response_hours': 24,
+        'description': 'General customer questions and information requests',
+        'actions': ['assign_to_support', 'create_ticket'],
+        'notify': ['support_team']
+    },
+    
+    'SALES_OPPORTUNITY': {
+        'keywords': [
+            'purchase', 'buy', 'order', 'quote', 'pricing', 'cost', 
+            'proposal', 'rfp', 'bid', 'interested in buying', 'demo'
+        ],
+        'tracking_prefix': 'SALE',
+        'priority': 'HIGH',
+        'response_hours': 4,
+        'description': 'Sales leads and purchase opportunities',
+        'actions': ['add_to_crm', 'notify_sales', 'create_opportunity'],
+        'notify': ['sales_team', 'sales_manager']
+    },
+    
+    'SUPPORT_REQUEST': {
+        'keywords': [
+            'problem', 'issue', 'not working', 'broken', 'error', 
+            'bug', 'fix', 'urgent', 'down', 'crash', 'failure'
+        ],
+        'tracking_prefix': 'SUP',
+        'priority': 'HIGH',
+        'response_hours': 8,
+        'description': 'Technical support and problem resolution',
+        'actions': ['create_support_ticket', 'assign_to_technical'],
+        'notify': ['technical_team', 'support_manager']
+    },
+    
+    'BILLING_PAYMENT': {
+        'keywords': [
+            'invoice', 'payment', 'billing', 'receipt', 'refund', 
+            'charge', 'subscription', 'renewal', 'account', 'credit card'
+        ],
+        'tracking_prefix': 'BIL',
+        'priority': 'MEDIUM',
+        'response_hours': 24,
+        'description': 'Billing, payments, and financial inquiries',
+        'actions': ['route_to_finance', 'create_billing_ticket'],
+        'notify': ['finance_team']
+    },
+    
+    'PARTNERSHIP': {
+        'keywords': [
+            'partnership', 'collaboration', 'joint venture', 'affiliate', 
+            'integration', 'api', 'reseller', 'white label', 'alliance'
+        ],
+        'tracking_prefix': 'PART',
+        'priority': 'MEDIUM',
+        'response_hours': 48,
+        'description': 'Business partnership and collaboration opportunities',
+        'actions': ['route_to_bizdev', 'flag_for_review'],
+        'notify': ['business_development']
+    },
+    
+    'COMPLAINT': {
+        'keywords': [
+            'disappointed', 'frustrated', 'unhappy', 'complaint', 
+            'dissatisfied', 'angry', 'terrible', 'worst', 'unacceptable'
+        ],
+        'tracking_prefix': 'COMP',
+        'priority': 'CRITICAL',
+        'response_hours': 2,
+        'description': 'Customer complaints requiring immediate attention',
+        'actions': ['escalate_immediate', 'notify_management', 'priority_response'],
+        'notify': ['customer_success', 'management', 'support_lead']
+    },
+    
+    'APPOINTMENT': {
+        'keywords': [
+            'meeting', 'schedule', 'appointment', 'call', 'demo', 
+            'consultation', 'available', 'calendar', 'book', 'reserve'
+        ],
+        'tracking_prefix': 'APPT',
+        'priority': 'MEDIUM',
+        'response_hours': 12,
+        'description': 'Meeting and appointment scheduling requests',
+        'actions': ['check_calendar', 'send_scheduling_link'],
+        'notify': ['scheduling_coordinator']
+    },
+    
+    'FEEDBACK': {
+        'keywords': [
+            'feedback', 'suggestion', 'recommend', 'improve', 
+            'feature request', 'love', 'great', 'excellent', 'idea'
+        ],
+        'tracking_prefix': 'FEED',
+        'priority': 'LOW',
+        'response_hours': 72,
+        'description': 'Customer feedback and product suggestions',
+        'actions': ['log_feedback', 'add_to_product_backlog'],
+        'notify': ['product_team']
+    }
+}
+
+# ============================================================================
+# PRIORITY LEVELS
+# ============================================================================
+
+PRIORITY_CONFIG = {
+    'CRITICAL': {
+        'response_hours': 2,
+        'escalation_hours': 1,
+        'color': '#ff0000',
+        'icon': '🚨'
+    },
+    'HIGH': {
+        'response_hours': 8,
+        'escalation_hours': 4,
+        'color': '#ff9900',
+        'icon': '⚠️'
+    },
+    'MEDIUM': {
+        'response_hours': 24,
+        'escalation_hours': 12,
+        'color': '#ffcc00',
+        'icon': '📋'
+    },
+    'LOW': {
+        'response_hours': 72,
+        'escalation_hours': 48,
+        'color': '#00cc00',
+        'icon': '📝'
+    }
+}
+
+# ============================================================================
+# AI CLASSIFICATION SETTINGS
+# ============================================================================
+
+AI_CONFIG = {
+    'confidence_threshold': 0.85,  # Use AI if keyword confidence < this
+    'max_output_tokens': 300,
+    'temperature': 0.1,  # Low temperature for consistent results
+    'model_timeout_seconds': 10
+}
+
+# ============================================================================
+# BUSINESS RULES
+# ============================================================================
+
+BUSINESS_RULES = {
+    'auto_response': {
+        'enabled': True,
+        'categories': ['CUSTOMER_INQUIRY', 'APPOINTMENT'],
+        'template': 'auto_response'
+    },
+    'escalation': {
+        'enabled': True,
+        'categories': ['COMPLAINT', 'SUPPORT_REQUEST'],
+        'escalation_hours': 24
+    },
+    'duplicate_detection': {
+        'enabled': True,
+        'time_window_hours': 48,
+        'similarity_threshold': 0.8
+    }
+}
+
+# ============================================================================
+# INTEGRATION SETTINGS
+# ============================================================================
+
+INTEGRATIONS = {
+    'slack': {
+        'enabled': os.getenv('SLACK_ENABLED', 'false').lower() == 'true',
+        'webhook_secret': 'slack-webhook',  # Secret Manager key
+        'default_channel': '#email-notifications'
+    },
+    'teams': {
+        'enabled': os.getenv('TEAMS_ENABLED', 'false').lower() == 'true',
+        'webhook_secret': 'teams-webhook',
+        'default_channel': 'Email Notifications'
+    },
+    'crm': {
+        'enabled': os.getenv('CRM_ENABLED', 'false').lower() == 'true',
+        'type': os.getenv('CRM_TYPE', 'salesforce'),  # salesforce, hubspot, etc.
+        'api_key_secret': 'crm-api-key'
+    }
+}
+
+# ============================================================================
+# ANALYTICS SETTINGS
+# ============================================================================
+
+ANALYTICS_CONFIG = {
+    'real_time_enabled': True,
+    'batch_size': 100,
+    'retention_days': 365,
+    'dashboard_refresh_seconds': 30
+}
+
+# ============================================================================
+# ROI CALCULATION DEFAULTS
+# ============================================================================
+
+ROI_DEFAULTS = {
+    'manual_time_per_email_minutes': 15,
+    'automated_time_per_email_minutes': 2,
+    'average_hourly_rate': 50,
+    'ai_cost_per_email': 0.005
+}
+
+# ============================================================================
+# DEMO MODE SETTINGS
+# ============================================================================
+
+DEMO_MODE = os.getenv('DEMO_MODE', 'false').lower() == 'true'
+
+DEMO_CONFIG = {
+    'processing_delay_seconds': 1,  # Artificial delay for demo visibility
+    'max_emails': 10,
+    'auto_generate_tracking': True,
+    'show_confidence_scores': True
+}
+
+# ============================================================================
+# LOGGING CONFIGURATION
+# ============================================================================
+
+LOGGING_CONFIG = {
+    'level': os.getenv('LOG_LEVEL', 'INFO'),
+    'format': '%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    'file': 'email_ai.log',
+    'max_bytes': 10485760,  # 10MB
+    'backup_count': 5
+}
+
+# ============================================================================
+# HELPER FUNCTIONS
+# ============================================================================
+
+def get_category_config(category: str) -> Dict[str, Any]:
+    """Get configuration for a specific category"""
+    return EMAIL_CATEGORIES.get(category, EMAIL_CATEGORIES['CUSTOMER_INQUIRY'])
+
+def get_priority_config(priority: str) -> Dict[str, Any]:
+    """Get configuration for a specific priority level"""
+    return PRIORITY_CONFIG.get(priority, PRIORITY_CONFIG['MEDIUM'])
+
+def validate_config() -> bool:
+    """Validate configuration settings"""
+    required_vars = ['PROJECT_ID', 'BIGQUERY_DATASET']
+    
+    for var in required_vars:
+        if not globals().get(var):
+            raise ValueError(f"Required configuration variable {var} not set")
+    
+    return True

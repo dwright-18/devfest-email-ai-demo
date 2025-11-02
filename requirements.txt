@@ -1,0 +1,31 @@
+# Core dependencies
+google-cloud-aiplatform==1.38.0
+google-cloud-functions==1.15.0
+google-api-python-client==2.108.0
+google-auth-httplib2==0.1.1
+google-auth-oauthlib==1.1.0
+google-cloud-bigquery==3.11.4
+google-cloud-secretmanager>=2.16.0
+
+# BigQuery analytics dependencies
+google-cloud-bigquery-storage==2.21.0
+pandas-gbq==0.19.2
+
+# Web framework
+flask==2.3.3
+flask-cors==4.0.0
+
+# Data processing
+pandas==2.0.3
+numpy==1.24.3
+
+# Integrations
+requests==2.31.0
+slack-sdk==3.22.0
+
+# QR Code generation
+qrcode[pil]==7.4.2
+
+# Development
+python-dotenv==1.0.0
+pytest==7.4.0
